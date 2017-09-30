@@ -40,7 +40,7 @@ $defaults = array(
 ````
 // FrameWork options
 $setting = array(
-	"wps__extends_mail"   => true,
+  "wps__extends_mail"   => true,
   "wps__example_config" => true,  
 );
 update_option( "wps_framework_options", $setting );
