@@ -1,1 +1,23 @@
-Welcome to the wps_framework wiki!
+## **Подключение "wps_framework":**
+
+- Необходимо скачать родительскую тему "wps_framework" и поместить в папку "themes",
+- Создать или скачать дочернюю тему, в которой создать папку "wps_config",
+- В файле "functions.php" дочерней темы подключить "wps_framework", пример:
+
+````
+// Load the WPS Framework.
+require_once( trailingslashit( get_template_directory() ) . 'wps_framework/wps-framework.php' );
+new WPS_Framework();
+
+// Sets up theme defaults and registers support for various WordPress features.
+add_action( 'after_setup_theme', 'wps__theme_setup' );
+function wps__theme_setup() {
+  // Load the congif files.
+  require_once( trailingslashit( CHILD_DIR ) . 'wps_config/wps_config.php' );
+}
+
+````
+
+> "wps__theme_setup()" подключаем файлы, которые будут использовать функционал WPS_Framework.
+
+- Все пути к внутренним файлам необходимо прописывать относительно дочерней темы "CHILD_DIR"
