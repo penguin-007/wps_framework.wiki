@@ -21,3 +21,27 @@ function wps__theme_setup() {
 > "wps__theme_setup()" подключаем файлы, которые будут использовать функционал WPS_Framework.
 
 - Все пути к внутренним файлам необходимо прописывать относительно дочерней темы "CHILD_DIR"
+
+## Настройки
+
+- Для включения дополнительных модулей используйте настроки.
+
+Настройки по-умолчанию:
+````
+$defaults = array(
+  "wps__example_config" => false,       
+  'wps__extends_mail'   => false,
+  'wps__extends_seo'    => false,
+  'wps__extends_tinymc' => true,
+);
+````
+
+- Пример подключения настроек в config.php дочерней темы:
+````
+// FrameWork options
+$setting = array(
+	"wps__extends_mail"   => true,
+  "wps__example_config" => true,  
+);
+update_option( "wps_framework_options", $setting );
+````
