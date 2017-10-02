@@ -23,8 +23,9 @@ function wps__theme_setup() {
 - Все пути к внутренним файлам необходимо прописывать относительно дочерней темы используя
 ````
 Константа "CHILD_DIR"
-get_stylesheet_directory()
-get_stylesheet_directory_uri()
+get_stylesheet() - Получает название каталога текущей темы.
+get_stylesheet_directory() - Получает абсолютный путь до папки темы
+get_stylesheet_directory_uri() - Получает URL текущей темы, не содержит слэша на конце. 
 ````
 
 ## Style.css
