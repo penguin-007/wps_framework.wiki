@@ -159,16 +159,16 @@ array(
 Настройки по умолчанию:
 ````
 array(
-  'field_type'   => 'select',
-  'field_name'   => 'select',
-  'title'        => 'select title',
-  'multiple'     => false,
-  'description'  => '',
-  'class'        => '',
-  'add_class'    => '',
-  'options'      => array(
+  'field_type'  => 'select',
+  'field_name'  => 'select',
+  'title'       => 'UI_Select',
+  'description' => 'select desc',
+  'def_value'   => array("key"),
+  'multiple'    => false,
+  'options'     => array(
     'key'  => 'val',
     'key1' => 'val1',
+    'key2' => 'val2',
   )
 ),
 ````
