@@ -34,7 +34,7 @@
   <input type="text" name="ФИО">
   <input type="tel"  name="Телефон">
 
-  <!-- если надо поле с файлом name="file" -->
+  <!-- если надо поле с файлом (пока работает только с одним) -->
   <input type="file" name="file">
 
   <!-- hidden input -->
