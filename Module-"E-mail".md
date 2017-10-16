@@ -93,7 +93,7 @@ send_email(array(
   "sender"        => $sender,
   "subject"       => $subject,
   "message"       => $message,
-  "attachment"    => $_FILES['file'],
+  "attachment"    => $_FILES,
   "form_redirect" => $form_redirect,
 ));
 ````
