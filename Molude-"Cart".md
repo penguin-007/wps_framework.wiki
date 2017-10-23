@@ -3,6 +3,43 @@ Cart module.
 
 ```
 <?php 
+  $count = WPS_Cart::getCountCart();
+  if ( $count <= 0 ) : 
+?>
+
+// if empty
+
+<?php else:
+  $products = WPS_Cart::getCartProduct();
+?>
+
+  // start items
+  <?php foreach ($products as $product ) : 
+    $post_id  = $product["post_id"];
+    $item_id  = $product["item_id"];
+    $title    = $product["post_title"];
+    $count    = $product["count"];
+    // other
+    $link     = get_permalink( $post_id );
+    $image    = get_post_meta( $post_id, "item_prev", true);
+    $price    = WPS_Cart::get_actualy_price( $post_id );
+    $sum      = $price * $count;
+  ?>
+
+  // item
+
+  <?php endforeach; ?>
+
+<?php endif; ?>
+
+```
+
+
+
+
+
+```
+<?php 
 ## основные методы работы с корзиной
 
 // WPS_Cart::getCountCart();   - количество товаров
