@@ -52,12 +52,16 @@ Cart module.
 
 ```
 // #methods
-  // fn__wps__clear_cart
-  // fn__wps__update_cart
-  // fn__wps__add_to_cart (data-post_id)
-  // fn__wps__remove_from_cart (data-item_id)
-  // fn__wps__cart_min_count
-  // #front merhods
+  // -- methods
+  // .fn__wps__clear_cart
+  // .fn__wps__update_cart
+  // .fn__wps__add_to_cart (data-post_id)
+  // .fn__wps__remove_from_cart (data-item_id)
+  // .fn__wps__cart_min_count
+  // #fn__wps__cart_go_order
+  // #fn__wps__cart_send_order
+  // -- front methods
+  // #fn__wps__cart
   // .fn__wps__cart_item_wrap
   // .fn__wps__cart_item_count
   // .fn__wps__cart_item_price
