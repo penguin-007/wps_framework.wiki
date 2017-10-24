@@ -48,7 +48,9 @@ $defaults = array(
   "wps__example_config" => false,       
   'wps__extends_mail'   => false,
   'wps__extends_seo'    => false,
+  'wps__extends_cart'   => false,
   'wps__extends_tinymc' => true,
+  'wps__shortcodes'     => true,
 );
 ````
 
