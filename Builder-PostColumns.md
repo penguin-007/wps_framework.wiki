@@ -34,6 +34,7 @@ new WPS_PostColumns(
         'field_type'   => 'text',
         'field_name'   => 'input',
         'columns_name' => 'input'
+        'after_text'   => ''
       ),
       array(
         'field_type'   => 'row_color',
@@ -48,3 +49,5 @@ new WPS_PostColumns(
   )
 );
 ````
+
+* after_text - доп. параметр для добавления текста после поля "text"
