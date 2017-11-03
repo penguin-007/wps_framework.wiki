@@ -52,6 +52,8 @@
   <!-- hidden input -->
 
   <input type="submit" value="Отправить">
+  <!-- предпочтительней использовать button -->
+  <button type="submit" >Отправить</button>
 
 </form>
 
@@ -99,7 +101,7 @@ send_email(array(
   "sender"        => $sender,
   "subject"       => $subject,
   "message"       => $message,
-  "attachment"    => $_FILES,
+  "attachments"   => $_FILES,
   "form_redirect" => $form_redirect,
 ));
 ````
@@ -108,7 +110,7 @@ send_email(array(
 - ********sender******** - отправитель
 - ********subject******** - тема письма
 - ********message******** - тело письма
-- ********attachment******** - файл
+- ********attachments******** - файлы
 - ********form_redirect******** - путь для редиректа после отправки
 
 - возвращает
