@@ -123,6 +123,7 @@ send_email__smtp(array(
 ````
 
 - для работы требует указать данные SMTP в файле темы, например, в wps_config
+
 ````
 define( 'WPS__SMTP_HOST',   '' ); // The hostname of the mail server
 define( 'WPS__SMTP_USER',   '' ); // Username to use for SMTP authentication
