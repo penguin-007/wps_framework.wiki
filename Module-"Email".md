@@ -76,11 +76,9 @@ MailActions.test = function(){
 // Подключать в глобальной области видимости
 ````
 
-### Расширения:
+### Методы:
 
-У класса WPS_Mail доступны два метода: render_message и send_email
-
-## render_message
+## render_message - формирует тело сообщения
 - принимает один параметр $_POST
 ````
 render_message($_POST);
@@ -92,7 +90,7 @@ $_POST["form_title"];    // заголовок формы
 $_POST["form_template"]; // имя файла, путь к файлу должен быть "wps_config/mail_template/form_template.php"
 ````
 
-## send_email
+## send_email - отправляет сообщение
 - принимает массив параметров $args
 ````
 send_email(array(
@@ -102,7 +100,6 @@ send_email(array(
   "subject"       => $subject,
   "message"       => $message,
   "attachments"   => $_FILES,
-  "form_redirect" => $form_redirect,
 ));
 ````
 - ********to******** - куда отправлять
@@ -110,10 +107,31 @@ send_email(array(
 - ********sender******** - отправитель
 - ********subject******** - тема письма
 - ********message******** - тело письма
-- ********attachments******** - файлы
-- ********form_redirect******** - путь для редиректа после отправки
+- ********attachments******** - вложения
 
 - возвращает
 ````
 $result['location']; в случае редиректа
+````
+
+## send_email__smtp - отправляет сообщение используя SMTP
+- принимает массив параметров $args
+````
+send_email__smtp(array(
+  "to"            => $to,
+  "from"          => $from,
+  "sender"        => $sender,
+  "subject"       => $subject,
+  "message"       => $message,
+));
+````
+
+- для работы требует указать данные SMTP в файле темы, например, в wps_cinfig
+````
+define( 'WPS__SMTP_HOST',   '' ); // The hostname of the mail server
+define( 'WPS__SMTP_USER',   '' ); // Username to use for SMTP authentication
+define( 'WPS__SMTP_PASS',   '' ); // Password to use for SMTP authentication
+define( 'WPS__SMTP_FROM',   '' ); // SMTP From email address
+define( 'WPS__SMTP_PORT',   '25' );  // SMTP port number - likely to be 25, 465 or 587
+define( 'WPS__SMTP_SECURE', 'tls' ); // Encryption system to use - ssl or tls
 ````
