@@ -2,6 +2,7 @@
 2. [Стандартный цикл](#standart_loop)
 3. [new WP_Query](#new_wp_query_loop)
 4. [get_posts](#get_posts)
+5. [get_terms](#get_terms)
 
 ***
 
@@ -83,4 +84,31 @@ add_action('after_setup_theme', function() {
 }
   wp_reset_postdata();
 ?>
+````
+
+
+##get_terms
+````
+<?php
+  $args = array(
+    'taxonomy'   => 'term_name',
+    'hide_empty' => true,
+  );
+  $terms = get_terms( $args );
+
+  $cur_cat_obj   = get_queried_object();
+  $cur_term_id   = $cur_cat_obj->term_id;
+?>
+<ul>
+  <?php foreach ($terms as $term) :
+    $term_ID = $term->term_id;
+    $name    = get_term_meta( $term_ID, "menu_name", true );
+  ?>
+  <li class="<?php if ( $cur_term_id == $term_ID ) echo 'active' ?>">
+    <a href="<?php echo get_term_link( $term_ID ); ?>">
+      <?php echo $name; ?>
+    </a>
+  </li>
+  <?php endforeach; ?>
+</ul>
 ````
