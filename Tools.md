@@ -87,7 +87,7 @@ add_action('after_setup_theme', function() {
 ````
 
 
-##get_terms
+## get_terms
 ````
 <?php
   $args = array(
