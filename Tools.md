@@ -3,6 +3,8 @@
 3. [new WP_Query](#new_wp_query_loop)
 4. [get_posts](#get_posts)
 5. [get_terms](#get_terms)
+6. [comments](#comments)
+7. [pagination](#pagination)
 
 ***
 
@@ -112,3 +114,41 @@ add_action('after_setup_theme', function() {
   <?php endforeach; ?>
 </ul>
 ````
+
+
+## comments
+````
+## Remove comments from admin
+function remove_menus(){
+  remove_menu_page( 'edit-comments.php' );
+}
+add_action( 'admin_menu', 'remove_menus' );
+
+or show in template
+
+<?php 
+  // If comments are open or we have at least one comment, load up the comment template.
+  if ( comments_open() || get_comments_number() ) :
+    comments_template();
+  endif; 
+?>
+````
+
+
+## pagination
+````
+* on template
+<?php the_posts_pagination( array('prev_text' => __(''), 'next_text' => __(''))  ); ?>
+
+* on function.php
+## Remove H2 in template standart pagination
+add_filter('navigation_markup_template', 'my_navigation_template', 10, 2 );
+function my_navigation_template( $template, $class ){
+  return '
+  <nav class="navigation %1$s" role="navigation">
+    <div class="nav-links">%3$s</div>
+  </nav>    
+  ';
+}
+````
+
