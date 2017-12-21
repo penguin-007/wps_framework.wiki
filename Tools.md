@@ -159,8 +159,12 @@ function my_navigation_template( $template, $class ){
 ````
 <?php 
   global $wp_query;
-  $tmp   = $wp_query;
+  $tmp__wp_query = $wp_query;
+  // get page number
   $paged = (get_query_var('paged')) ? get_query_var('paged') : 1;
+  if (is_front_page()){
+    $paged = (get_query_var('page')) ? get_query_var('page') : 1;
+  }
 ?>
 
 <?php
@@ -169,19 +173,24 @@ function my_navigation_template( $template, $class ){
     'paged'          => $paged,
     'posts_per_page' => 4,
   );
-  $wp_query = new WP_Query( $args );
+  /* if need filter
+  $args_filter = get_filter_data();
+  $args = array_merge($args, $args_filter);
+  */
+  $wp_query = new WP_Query($args);
 
   while ( $wp_query->have_posts() ) : $wp_query->the_post(); 
 ?>
-
+// content
 <?php 
   endwhile;
 ?>
 
 <?php the_posts_pagination( array('prev_text' => __(''), 'next_text' => __(''))  ); ?>
+
 <?php
   wp_reset_postdata();
-  $wp_query = $tmp;
+  $wp_query = $tmp__wp_query;
 ?>
 ````
 
