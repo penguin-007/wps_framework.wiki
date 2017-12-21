@@ -5,6 +5,7 @@
 5. [get_terms](#get_terms)
 6. [comments](#comments)
 7. [pagination](#pagination)
+8. [pagination_for_custop_post](#pagination_for_custop_post)
 
 ***
 
@@ -152,3 +153,33 @@ function my_navigation_template( $template, $class ){
 }
 ````
 
+
+## pagination_for_custop_post
+````
+<?php 
+  global $wp_query;
+  $tmp   = $wp_query;
+  $paged = (get_query_var('paged')) ? get_query_var('paged') : 1;
+?>
+
+<?php
+  $args_loop = array( 
+    'post_type'      => 'post_type',
+    'paged'          => $paged,
+    'posts_per_page' => 4,
+  );
+  $wp_query = new WP_Query( $args_loop );
+
+  while ( $wp_query->have_posts() ) : $wp_query->the_post(); 
+?>
+
+<?php 
+  endwhile;
+?>
+
+<?php the_posts_pagination( array('prev_text' => __(''), 'next_text' => __(''))  ); ?>
+<?php
+  wp_reset_postdata();
+  $wp_query = $tmp;
+?>
+````
