@@ -6,6 +6,7 @@
 6. [comments](#comments)
 7. [pagination](#pagination)
 8. [pagination_for_custop_post](#pagination_for_custop_post)
+9. [filter](#filter)
 
 ***
 
@@ -182,4 +183,11 @@ function my_navigation_template( $template, $class ){
   wp_reset_postdata();
   $wp_query = $tmp;
 ?>
+````
+
+
+## filter
+````
+<form action="<?php echo preg_replace('/page\/.*\//' , '', $_SERVER['REQUEST_URI']); ?>" >
+</form>
 ````
