@@ -164,12 +164,12 @@ function my_navigation_template( $template, $class ){
 ?>
 
 <?php
-  $args_loop = array( 
+  $args = array( 
     'post_type'      => 'post_type',
     'paged'          => $paged,
     'posts_per_page' => 4,
   );
-  $wp_query = new WP_Query( $args_loop );
+  $wp_query = new WP_Query( $args );
 
   while ( $wp_query->have_posts() ) : $wp_query->the_post(); 
 ?>
