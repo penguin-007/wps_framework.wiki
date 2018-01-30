@@ -199,4 +199,16 @@ function my_navigation_template( $template, $class ){
 ````
 <form action="<?php echo preg_replace('/page\/.*\//' , '', $_SERVER['REQUEST_URI']); ?>" >
 </form>
+
+<?php
+function get_filter_data(){
+  $data = array();
+
+  if ( $_GET ) {
+    // code
+  };
+
+  return $data;
+}
+?>
 ````
