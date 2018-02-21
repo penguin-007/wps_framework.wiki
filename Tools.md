@@ -8,7 +8,7 @@
 8. [pagination_for_custop_post](#pagination_for_custop_post)
 9. [filter](#filter)
 10. [post_and_term_list](#post_and_term_list)
-10. [reccomend_plugins](#reccomend_plugins)
+10. [recommend_plugins](#recommend_plugins)
 
 ***
 
@@ -237,7 +237,7 @@ function get_filter_data(){
 ?>
 ````
 
-## reccomend_plugins
+## recommend_plugins
 * Autoptimize
 * Force Regenerate Thumbnails
 * RusToLat
