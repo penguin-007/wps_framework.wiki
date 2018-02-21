@@ -7,6 +7,7 @@
 7. [pagination](#pagination)
 8. [pagination_for_custop_post](#pagination_for_custop_post)
 9. [filter](#filter)
+10. [post_and_term_list](#post_and_term_list)
 
 ***
 
@@ -210,5 +211,27 @@ function get_filter_data(){
 
   return $data;
 }
+?>
+````
+
+
+## post_and_term_list
+````
+<?php
+  // setting term
+  $args  = array( 'taxonomy' => 'term_name', 'hide_empty' => true );
+  $terms = get_terms( $args );
+  // get post from term
+  foreach( $terms as $term ) :
+    $args = array( 'post_type' => 'post_type', 'term_name' => $term->slug, 'posts_per_page' => -1 );
+    $query_posts = new WP_Query( $args ); 
+?>
+    <?php echo $term->name; ?>
+    <?php while ( $query_posts->have_posts() ) : $query_posts->the_post(); ?>
+        <?php the_title() ?>
+    <?php endwhile; ?>
+<?php 
+    wp_reset_postdata();
+    endforeach; 
 ?>
 ````
