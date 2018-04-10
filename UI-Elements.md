@@ -10,6 +10,8 @@
 9. [UI_Message](#ui_message)
 10. [UI_File](#ui_file)
 11. [UI_Button](#ui_button)
+12. [UI_Map](#ui_map)
+13. [UI_HTML](#ui_html)
 
 
 ***
@@ -401,4 +403,40 @@ add_action( 'wp_ajax_button_ajax_action', 'button_ajax_action' );
 function button_ajax_action(){
   exit( 'Готово' );
 }
+````
+
+
+
+## UI_Map
+
+Работает в конструкторах: WPS_MetaBox, WPS_OptionPage, WPS_TermFields.
+
+Необходимо указать первые три параметра. Остальное опционально.
+
+Настройки по умолчанию:
+````
+array(
+  'field_type'   => 'map',
+  'field_name'   => 'map',
+  'title'        => 'map title',
+  'description'  => '',
+),
+````
+
+
+## UI_HTML
+
+Работает в конструкторах: WPS_MetaBox, WPS_OptionPage, WPS_TermFields.
+
+Необходимо указать первые три параметра. Остальное опционально.
+
+Настройки по умолчанию:
+````
+array(
+  'field_type'   => 'html',
+  'field_name'   => 'html',
+  'title'        => 'html title',
+  'description'  => '',
+  'content'      => ''
+),
 ````
