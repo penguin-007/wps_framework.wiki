@@ -32,6 +32,8 @@ add_action('after_setup_theme', function() {
 ?>
 ````
 
+** Отдельные пункты меню оформляются с помощью навешивания пользовательских класов при создании пункта меню 
+
 ## standart_loop
 ````
 <?php if ( have_posts() ) : while ( have_posts() ) : the_post(); ?>
