@@ -167,6 +167,7 @@ array(
   'description' => 'select desc',
   'def_value'   => array("key"),
   'multiple'    => false,
+  'add_class'   => '',
   'options'     => array(
     'key'  => 'val',
     'key1' => 'val1',
@@ -175,7 +176,10 @@ array(
 ),
 ````
 - **multiple** - подключает мультивыбор
-- **options** - массив <option value="key">val</option> (обязательно)
+- **options** - массив <option value="key">val</option> (обязательно)  
+
+Для более удобной работы с мультиселектом есть два скрипта: "multijs" и "select2".
+Для их подключения необходимо указать в параметре "add_class" один из двух классов: "fn_multijs" или "fn_select2".
 
 
 ## UI_Image
@@ -371,7 +375,28 @@ array(
 Делаем что-то на JS:
 ````
 $('body').on( 'click', '#my_button_id', function(){
-  alert("my button!");
+
+  // set data
+  var data = {
+  };
+
+  // add action
+  data.action = "";
+
+  // do request
+  $.ajax({
+    url: ajaxurl,
+    type: "POST",
+    data: data,
+    dataType: "json",
+    success: function(data) {
+      alert("my button!");
+    },
+    error: function(data){
+
+    }
+  });
+
 });
 ````
 
