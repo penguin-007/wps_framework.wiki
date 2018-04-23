@@ -167,7 +167,7 @@ array(
   'description' => 'select desc',
   'def_value'   => array("key"),
   'multiple'    => false,
-  'add_class'   => '',
+  'add_class'   => 'fn_select2',
   'options'     => array(
     'key'  => 'val',
     'key1' => 'val1',
