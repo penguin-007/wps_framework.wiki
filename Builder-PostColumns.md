@@ -33,7 +33,7 @@ new WPS_PostColumns(
       array(
         'field_type'   => 'text',
         'field_name'   => 'input',
-        'columns_name' => 'input'
+        'columns_name' => 'input',
         'after_text'   => ''
       ),
       array(
