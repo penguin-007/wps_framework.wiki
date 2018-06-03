@@ -374,29 +374,31 @@ array(
 
 Делаем что-то на JS:
 ````
-$('body').on( 'click', '#my_button_id', function(){
+jQuery(document).ready(function(){
+  $('body').on( 'click', '#my_button_id', function(){
 
-  // set data
-  var data = {
-  };
+    // set data
+    var data = {
+    };
 
-  // add action
-  data.action = "";
+    // add action
+    data.action = "";
 
-  // do request
-  $.ajax({
-    url: ajaxurl,
-    type: "POST",
-    data: data,
-    dataType: "json",
-    success: function(data) {
-      alert("my button!");
-    },
-    error: function(data){
+    // do request
+    $.ajax({
+      url: ajaxurl,
+      type: "POST",
+      data: data,
+      dataType: "json",
+      success: function(data) {
+        alert("my button!");
+      },
+      error: function(data){
 
-    }
+      }
+    });
+
   });
-
 });
 ````
 
