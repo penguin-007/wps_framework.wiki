@@ -9,7 +9,7 @@
 9. [filter](#filter)
 10. [post_and_term_list](#post_and_term_list)
 10. [recommend_plugins](#recommend_plugins)
-11. [get_taxonomy_hierarchy] (#get_taxonomy_hierarchy)
+11. [get_taxonomy_hierarchy](#get_taxonomy_hierarchy)
 
 ***
 
