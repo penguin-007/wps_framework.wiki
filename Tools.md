@@ -243,6 +243,8 @@ function get_filter_data(){
 ## get_taxonomy_hierarchy
 ````
 <?php
+// делает доп. запросы в базу
+// передавать slug таксономии, например: 'item_type'
 function get_taxonomy_hierarchy( $taxonomy, $parent=0) {
     // only 1 taxonomy
     $taxonomy=is_array( $taxonomy) ? array_shift( $taxonomy): $taxonomy;
@@ -262,6 +264,36 @@ function get_taxonomy_hierarchy( $taxonomy, $parent=0) {
     // send the results back to the caller
     return $children;
 }
+?>
+````
+
+
+## get_taxonomy_hierarchy2
+````
+<?php
+// работает с существующим деревом категорий без доп.запросов в базу
+// передавать массив категорий
+function makeTree($categories, $parent_id = 0) {
+    // Дерево категорий
+   $results=array();
+   if ($categories) {
+     foreach ($categories as $key => $category) {
+       if ($category->parent==$parent_id) {
+         if ($category->term_id!=$parent_id) {
+           $subcategories = makeTree($categories, $category->term_id);
+           if(!empty($subcategories)) {
+               $category->subcategories = $subcategories;
+           }
+         }
+         $results[]=$category;
+         unset($category);
+       }
+     }
+   }
+   return $results;
+}
+
+$user->tree = makeTree($terms);
 ?>
 ````
 
